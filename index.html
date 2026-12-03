@@ -50,7 +50,66 @@
             flex-direction: column;
         }
 
-        /* Welcome Intro Splash Overlay (4 Seconds Word Animation) */
+        /* Fireworks Animation Keyframes */
+        @keyframes fireworksBurst {
+            0% {
+                transform: translate(-50%, -50%) scale(0.15);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            75% {
+                opacity: 0.95;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.45);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fireworksBoxPulse {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(251, 191, 36, 0.65), 0 0 22px rgba(244, 63, 94, 0.45), inset 0 0 8px rgba(56, 189, 248, 0.35);
+                border-color: #fbbf24;
+            }
+            50% {
+                box-shadow: 0 0 18px rgba(56, 189, 248, 0.8), 0 0 30px rgba(250, 204, 21, 0.6), inset 0 0 12px rgba(244, 63, 94, 0.4);
+                border-color: #38bdf8;
+            }
+        }
+
+        .fireworks-spark {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow:
+                0 -34px 0 3px #fbbf24,
+                0 34px 0 3px #f43f5e,
+                -34px 0 0 3px #38bdf8,
+                34px 0 0 3px #4ade80,
+                -24px -24px 0 2.5px #a855f7,
+                24px -24px 0 2.5px #f97316,
+                -24px 24px 0 2.5px #22d3ee,
+                24px 24px 0 2.5px #facc15;
+            animation: fireworksBurst 1.65s ease-out infinite;
+        }
+
+        .fireworks-label {
+            position: absolute;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #fef08a;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+            white-space: nowrap;
+            pointer-events: none;
+            animation: fireworksBurst 2.4s ease-out infinite;
+        }
+
+        /* Welcome Intro Splash Overlay (5 Seconds Fireworks & Top Circle Popup) */
         #welcomeOverlay {
             position: fixed;
             top: 0;
@@ -67,6 +126,7 @@
             padding: 24px;
             color: #ffffff;
             opacity: 1;
+            overflow: hidden;
             transition: opacity 0.65s ease;
         }
 
@@ -75,34 +135,88 @@
             pointer-events: none;
         }
 
+        .holiday-top-circle {
+            width: 168px;
+            height: 168px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 25%, #f59e0b 0%, #b91c1c 68%, #450a0a 100%);
+            border: 4px solid #fbbf24;
+            box-shadow: 0 0 28px rgba(251, 191, 36, 0.65), 0 12px 30px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 4;
+            animation: holidayCirclePulse 1.8s ease-in-out infinite;
+        }
+
+        .holiday-top-circle span.circle-emoji {
+            font-size: 1.65rem;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .holiday-top-circle strong {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 800;
+            line-height: 1.25;
+            color: #fef08a;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+        }
+
+        @keyframes holidayCirclePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .holiday-balloons-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 2;
+        }
+
         .welcome-icon {
-            font-size: 3rem;
-            width: 90px;
-            height: 90px;
+            font-size: 2.6rem;
+            width: 78px;
+            height: 78px;
             border-radius: 22px;
             background: rgba(255, 255, 255, 0.12);
-            border: 2px solid #4ade80;
+            border: 2px solid #fbbf24;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 22px;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 4;
             animation: welcomeBounce 1.4s ease infinite;
         }
 
         .welcome-heading {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 2.1rem;
+            font-size: 2.05rem;
             font-weight: 800;
             line-height: 1.35;
             max-width: 820px;
             color: #ffffff;
+            position: relative;
+            z-index: 4;
         }
 
         .welcome-word {
             display: inline-block;
             opacity: 0;
             transform: translateY(18px);
-            animation: wordReveal 3.6s ease forwards;
+            animation: wordReveal 4.5s ease forwards;
             animation-delay: var(--d, 0s);
         }
 
@@ -121,15 +235,17 @@
             background: rgba(255, 255, 255, 0.2);
             border-radius: 999px;
             overflow: hidden;
-            margin-top: 26px;
+            margin-top: 24px;
+            position: relative;
+            z-index: 4;
         }
 
         .welcome-loader-bar {
             height: 100%;
             width: 100%;
-            background: #4ade80;
+            background: linear-gradient(90deg, #f59e0b, #4ade80, #38bdf8);
             transform-origin: left center;
-            animation: welcomeFill 4s linear forwards;
+            animation: welcomeFill 5s linear forwards;
         }
 
         @keyframes wordReveal {
@@ -137,11 +253,11 @@
                 opacity: 0;
                 transform: translateY(18px) scale(0.95);
             }
-            20% {
+            16% {
                 opacity: 1;
                 transform: translateY(0) scale(1);
             }
-            88% {
+            90% {
                 opacity: 1;
                 transform: translateY(0) scale(1);
             }
@@ -252,6 +368,35 @@
             box-shadow: 0 3px 10px rgba(34, 197, 94, 0.35);
         }
 
+        .brand-fireworks-box {
+            position: relative;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 2px solid #fbbf24;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(56, 189, 248, 0.12), rgba(244, 63, 94, 0.12));
+            animation: fireworksBoxPulse 2s ease-in-out infinite;
+        }
+
+        .brand-fireworks-box::before,
+        .brand-fireworks-box::after {
+            content: "✦";
+            position: absolute;
+            font-size: 0.72rem;
+            color: #fef08a;
+            animation: fireworksBurst 1.4s ease-out infinite;
+        }
+
+        .brand-fireworks-box::before {
+            top: -7px;
+            right: -6px;
+        }
+
+        .brand-fireworks-box::after {
+            bottom: -7px;
+            left: -6px;
+            animation-delay: 0.7s;
+        }
+
         .logo h1 {
             font-size: 1.25rem;
             font-weight: 800;
@@ -264,8 +409,9 @@
 
         .logo small {
             display: block;
-            color: #9ec5ae;
+            color: #fef08a;
             font-size: 0.74rem;
+            font-weight: 700;
         }
 
         .nav-links {
@@ -306,8 +452,7 @@
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, rgba(7, 28, 16, 0.9) 0%, rgba(18, 107, 51, 0.86) 100%),
-                        url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1400&q=80') center/cover;
+            background: linear-gradient(135deg, rgba(7, 28, 16, 0.9) 0%, rgba(18, 107, 51, 0.86) 100%);
             color: white;
             padding: 62px 5%;
             text-align: center;
@@ -539,14 +684,6 @@
             border-color: #4ade80;
         }
 
-        .product-img {
-            height: 185px;
-            width: 100%;
-            object-fit: cover;
-            background: #dcfce7;
-            border-bottom: 1px solid var(--border);
-        }
-
         .product-body {
             padding: 15px;
             flex: 1;
@@ -762,7 +899,158 @@
             background: var(--primary);
         }
 
-        /* Farming Learning Hub Section */
+        /* TikTok Farmers Showcase Section */
+        .tiktok-farmers-section {
+            margin-top: 38px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tiktok-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tiktok-header h2 {
+            color: var(--primary-dark);
+            font-size: 1.35rem;
+        }
+
+        .tiktok-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 16px;
+        }
+
+        .tiktok-card {
+            background: #f8fbf9;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.2s ease;
+        }
+
+        .tiktok-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: #4ade80;
+        }
+
+        .tiktok-thumb {
+            width: 100%;
+            height: 135px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tiktok-body {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .tiktok-num {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .tiktok-name {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+
+        .tiktok-type {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+            flex: 1;
+        }
+
+        .tiktok-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--dark);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .tiktok-link-btn:hover {
+            background: var(--primary);
+        }
+
+        .tiktok-contact-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tiktok-call-link {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid #86efac;
+            text-decoration: none;
+            padding: 6px 8px;
+            border-radius: 5px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .tiktok-call-link:hover {
+            background: #dcfce7;
+        }
+
+        .tiktok-wa-link {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background: var(--whatsapp);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 6px 8px;
+            border-radius: 5px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .tiktok-wa-link:hover {
+            filter: brightness(0.95);
+        }
+
+        /* Farming Learning Hub Section (YouTube Guides) */
         .learn-header {
             display: flex;
             justify-content: space-between;
@@ -802,13 +1090,6 @@
             transform: translateY(-4px);
             box-shadow: var(--shadow-md);
             border-color: #4ade80;
-        }
-
-        .learn-thumb {
-            height: 170px;
-            width: 100%;
-            object-fit: cover;
-            border-bottom: 1px solid var(--border);
         }
 
         .learn-body {
@@ -1154,6 +1435,8 @@
         footer strong { color: #4ade80; }
 
         @media (max-width: 640px) {
+            .holiday-top-circle { width: 142px; height: 142px; }
+            .holiday-top-circle strong { font-size: 0.72rem; }
             .welcome-heading { font-size: 1.45rem; }
             .hero h2 { font-size: 1.65rem; }
             .search-bar { flex-direction: column; }
@@ -1167,9 +1450,28 @@
     <!-- Floating Submission Bubble -->
     <div id="submitBubble" class="transparent-bubble-toast" role="status" aria-live="polite"></div>
 
-    <!-- Welcome Animation Before Opening Website (4 Seconds Word-by-Word) -->
+    <!-- Welcome Animation Before Opening Website (5 Seconds Fireworks & Top Circle Popup) -->
     <div id="welcomeOverlay">
-        <div class="welcome-icon">🌱</div>
+        <div class="holiday-balloons-layer" aria-hidden="true">
+            <div class="fireworks-spark" style="top: 18%; left: 16%; animation-delay: 0s;"></div>
+            <div class="fireworks-label" style="top: 14%; left: 16%; animation-delay: 0s;">Hentect wishes you a merry Christmas</div>
+
+            <div class="fireworks-spark" style="top: 24%; left: 82%; animation-delay: 0.45s;"></div>
+            <div class="fireworks-label" style="top: 20%; left: 82%; animation-delay: 0.45s;">Hentect wishes you a merry Christmas</div>
+
+            <div class="fireworks-spark" style="top: 72%; left: 20%; animation-delay: 0.8s;"></div>
+            <div class="fireworks-label" style="top: 68%; left: 20%; animation-delay: 0.8s;">Hentect wishes you a merry Christmas</div>
+
+            <div class="fireworks-spark" style="top: 68%; left: 78%; animation-delay: 1.15s;"></div>
+            <div class="fireworks-label" style="top: 64%; left: 78%; animation-delay: 1.15s;">Hentect wishes you a merry Christmas</div>
+        </div>
+
+        <div class="holiday-top-circle">
+            <span class="circle-emoji">🎆🎇✨</span>
+            <strong>Hentect wishes you a merry Christmas</strong>
+        </div>
+
+        <div class="welcome-icon">🎆</div>
         <h2 class="welcome-heading">
             <span class="welcome-word" style="--d:0s">welcome</span>
             <span class="welcome-word" style="--d:0.2s">to</span>
@@ -1191,9 +1493,9 @@
         <div class="nav-left">
             <div class="logo" id="hentectBrandTrigger" title="Triple tap Hentect for Admin">
                 <span class="logo-icon">🌱</span>
-                <div>
+                <div class="brand-fireworks-box">
                     <h1>HENTECT <span>AGRO MARKET</span></h1>
-                    <small>Direct From Farmers • Livestock & Crops</small>
+                    <small>merry Christmas</small>
                 </div>
             </div>
         </div>
@@ -1208,7 +1510,7 @@
         </nav>
     </header>
 
-    <!-- Hero Banner -->
+    <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
             <h2>Fresh Farm Produce & Healthy Livestock, Straight From the Source</h2>
@@ -1258,9 +1560,23 @@
             <div id="backendStatus" class="status-badge">🟢 Market Online (Ready)</div>
         </div>
 
-        <div id="productGrid" class="product-grid">
+        <div id="productGrid" class="product-grid" style="display:none;">
             <!-- Products dynamically loaded here -->
         </div>
+
+        <!-- TikTok Farmers Showcase & Links -->
+        <section class="tiktok-farmers-section" aria-label="Farmers on TikTok">
+            <div class="tiktok-header">
+                <div>
+                    <h2>🎵 Farmers on TikTok (<span id="tiktokCountBadge">0</span> Creators)</h2>
+                    <p style="color:var(--muted); font-size:0.88rem;">Watch featured TikTok farming clips and agribusiness showcases.</p>
+                </div>
+                <span class="status-badge">📱 TikTok Farmer Directory</span>
+            </div>
+            <div id="tiktokFarmersGrid" class="tiktok-grid">
+                <!-- TikTok farmer displays & links loaded here -->
+            </div>
+        </section>
     </main>
 
     <!-- Farming Learning Hub Section (YouTube Guides) -->
@@ -1452,7 +1768,7 @@
 
     <script>
         // ==========================================
-        // 0. WELCOME ANIMATION BEFORE OPENING SITE (4 SECONDS)
+        // 0. WELCOME ANIMATION BEFORE OPENING SITE (5 SECONDS)
         // ==========================================
         function runWelcomeAnimation() {
             const overlay = document.getElementById('welcomeOverlay');
@@ -1465,7 +1781,7 @@
                         overlay.remove();
                     }
                 }, 700);
-            }, 4000);
+            }, 5000);
         }
 
         let submitBubbleTimeout = null;
@@ -1481,7 +1797,7 @@
         }
 
         // ==========================================
-        // 1. INITIAL SAMPLE DATA, LEARNING HUB & STATE
+        // 1. INITIAL SAMPLE DATA, TIKTOK FARMERS, LEARNING HUB & STATE
         // ==========================================
         const DEFAULT_PRODUCTS = [
             {
@@ -1495,7 +1811,7 @@
                 unit: "per 90kg Bag",
                 quantityAvailable: 45,
                 location: "Eldoret, Uasin Gishu",
-                imageUrl: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=800&q=80",
+                imageUrl: "",
                 status: "APPROVED",
                 comments: [
                     {
@@ -1517,7 +1833,7 @@
                 unit: "per Head",
                 quantityAvailable: 6,
                 location: "Nakuru",
-                imageUrl: "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=800&q=80",
+                imageUrl: "",
                 status: "APPROVED",
                 comments: []
             },
@@ -1532,7 +1848,7 @@
                 unit: "per Wooden Crate",
                 quantityAvailable: 30,
                 location: "Machakos",
-                imageUrl: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
+                imageUrl: "",
                 status: "APPROVED",
                 comments: []
             },
@@ -1547,9 +1863,63 @@
                 unit: "per Bird",
                 quantityAvailable: 120,
                 location: "Kiambu",
-                imageUrl: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=800&q=80",
+                imageUrl: "",
                 status: "APPROVED",
                 comments: []
+            }
+        ];
+
+        const CONTACT_PHONE = "0754141167";
+        const CONTACT_WA_PHONE = "254754141167";
+
+        const TIKTOK_FARMERS = [
+            {
+                name: "Featured Agro Clip #1",
+                type: "Poultry & Hen Farming Showcase on TikTok",
+                tiktokUrl: "https://vt.tiktok.com/ZSsqdmKRP/",
+                thumb: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaezqPq4QsgZmbnNLJVgNUw0dPq2sM1w5-BU-TLSQsTTUqbwe71eIAf1g0&s=10"
+            },
+            {
+                name: "Featured Agro Clip #2",
+                type: "Kenyan Red Onions & Harvest Highlight",
+                tiktokUrl: "https://vt.tiktok.com/ZSsqdgn6F/",
+                thumb: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-1-oCod5J-401XJLSR-oXBT_GyUAVKhqtL5QnTVaQT6x7kyRxgYEijL0&s=10"
+            },
+            {
+                name: "Featured Agro Clip #3",
+                type: "Hen & Poultry Farm Care Clip",
+                tiktokUrl: "https://vt.tiktok.com/ZSsqdfpTJ/",
+                thumb: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Featured Agro Clip #4",
+                type: "Poultry & Homestead Hen Farming",
+                tiktokUrl: "https://vt.tiktok.com/ZSsqdLxTG/",
+                thumb: "https://images.unsplash.com/photo-1569959220744-ff553533f492?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Featured Agro Clip #5",
+                type: "Hen Flock & Farm Update",
+                tiktokUrl: "https://vt.tiktok.com/ZSsqeo7mD/",
+                thumb: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Featured Agro Clip #6",
+                type: "Rural Hen & Poultry Scene",
+                tiktokUrl: "https://vt.tiktok.com/ZSsqesy35/",
+                thumb: "https://images.unsplash.com/photo-1587483137531-0d4378d16528?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Featured Agro Clip #7",
+                type: "Poultry & Hen Agribusiness Clip",
+                tiktokUrl: "https://vt.tiktok.com/ZSsqeksuy/",
+                thumb: "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "@_rosalia9 Dried Maize",
+                type: "Dried Maize Harvest in Kenya on TikTok",
+                tiktokUrl: "https://www.tiktok.com/@_rosalia9/video/7554883489984826680?_r=1&u_code=e5gaje8fc97b8a&preview_pb=0&sharer_language=en&_d=em80ee9544a3jg&share_item_id=7554883489984826680&source=h5_m&timestamp=1796287055&user_id=7181776758302753798&sec_user_id=MS4wLjABAAAAuywnDgR_63X2D4_4lEIHx3Btt8j4MkUGLacJ0-0bhbYJ1Y_9n7kvA7GqIzbzFwmj&social_share_type=0&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7710108358808487732&share_link_id=380a024c-ea96-4301-8cc3-06804f73f209&share_app_id=1233&ugbiz_name=MAIN&ug_btm=b6880%2Cb2878&sp_root_share_link_id=380a024c-ea96-4301-8cc3-06804f73f209&link_reflow_popup_iteration_sharer=%7B%22click_empty_to_play%22%3A1%2C%22dynamic_cover%22%3A1%2C%22follow_to_play_duration%22%3A-1.0%2C%22profile_clickable%22%3A1%7D&panel_source_v2=share_panel&share_enter_from=general_search&item_author_type=2&enable_checksum=1&sp_level=1&sp_root_u=e5gaje8fc97b8a&sp_root_d=em80ee9544a3jg",
+                thumb: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJaOJhzT6RDCIwBd1oYlNYTZ8ZpAFnjNOWN1WBKoJIk_7Sfl7sHjdSC59T&s=10"
             }
         ];
 
@@ -1557,56 +1927,50 @@
             {
                 id: "g1",
                 topic: "CROPS",
-                badge: "Crop Farming • Maize & Grains",
-                title: "Maize Farming & Post-Harvest Drying Guide",
-                description: "Learn land preparation, spacing, pest control, and proper drying techniques to prevent aflatoxins and preserve grain quality.",
-                thumbnail: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=800&q=80",
-                youtubeUrl: "https://www.youtube.com/results?search_query=maize+farming+guide+for+beginners"
+                badge: "Crop Farming • Horticulture",
+                title: "Kajiado Farmer Turns Arid Land Into Thriving Vegetable Farm",
+                description: "See how smart irrigation, soil management, and organic fertilizers help vegetable farmers grow crops in dry conditions.",
+                youtubeUrl: "https://www.youtube.com/watch?v=b2iLgEsbz7E"
             },
             {
                 id: "g2",
                 topic: "CROPS",
-                badge: "Crop Farming • Horticulture",
-                title: "Open-Field & Greenhouse Tomato Production",
-                description: "Practical lessons on nursery management, transplanting, blight prevention, and high-yield harvesting for market buyers.",
-                thumbnail: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
-                youtubeUrl: "https://www.youtube.com/results?search_query=tomato+farming+step+by+step+guide"
+                badge: "Crop Farming • Potatoes & Irrigation",
+                title: "Harvesting Irrigated Potatoes & Drip Irrigation in Kenya",
+                description: "Learn how drip irrigation supports potato farming in Kenya with consistent tuber size and targeted watering.",
+                youtubeUrl: "https://www.youtube.com/watch?v=87q3iAAF00o"
             },
             {
                 id: "g3",
                 topic: "LIVESTOCK",
-                badge: "Livestock • Dairy Cattle",
-                title: "Dairy Cow Feeding, Housing & Milk Yield Tips",
-                description: "Discover balanced fodder mixes, clean zero-grazing/paddock housing, and daily herd health practices to boost milk output.",
-                thumbnail: "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=800&q=80",
-                youtubeUrl: "https://www.youtube.com/results?search_query=dairy+cattle+farming+feeding+and+management"
+                badge: "Livestock • Poultry & Agribusiness",
+                title: "Poultry Farming Breakdown & Low-Budget Flock Guides",
+                description: "Practical breakdowns on poultry production, chick brooding, feed costs, and profitable farm ventures in Kenya.",
+                youtubeUrl: "https://www.youtube.com/watch?v=xLJgoxDii_w"
             },
             {
                 id: "g4",
                 topic: "LIVESTOCK",
-                badge: "Livestock • Poultry Farming",
-                title: "Broiler & Kienyeji Poultry Management",
-                description: "Step-by-step brooder setup, vaccination schedules, feed conversion ratios, and disease prevention for healthy flocks.",
-                thumbnail: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=800&q=80",
-                youtubeUrl: "https://www.youtube.com/results?search_query=poultry+farming+kienyeji+and+broilers+guide"
+                badge: "Livestock • Dairy & Mixed Farming",
+                title: "Dairy Farming & Agribusiness Ventures in Kenya",
+                description: "Explore practical dairy and livestock guides covering milk production, feed management, and farm scaling.",
+                youtubeUrl: "https://www.youtube.com/channel/UCZfzFgmReSD09S2L-cvg8uA/videos"
             },
             {
                 id: "g5",
                 topic: "AGRIBUSINESS",
-                badge: "Irrigation & Water",
-                title: "Drip Irrigation & Farm Water Harvesting",
-                description: "Save water and irrigate crops reliably during dry spells using drip kits, farm ponds, and solar water pumping setups.",
-                thumbnail: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=80",
-                youtubeUrl: "https://www.youtube.com/results?search_query=drip+irrigation+system+for+small+farms"
+                badge: "Irrigation & Greenhouses",
+                title: "Drip Irrigation Installation & Greenhouse Construction in Kenya",
+                description: "Step-by-step farm transformation and greenhouse setups designed for Kenyan crop and horticulture growers.",
+                youtubeUrl: "https://www.youtube.com/watch?v=mNysytnVROM"
             },
             {
                 id: "g6",
                 topic: "AGRIBUSINESS",
-                badge: "Agribusiness • Soil & Compost",
-                title: "Composting, Soil Health & Farm Record Keeping",
-                description: "Build rich organic compost from farm waste and track input costs, yields, and profits like a commercial agribusiness.",
-                thumbnail: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80",
-                youtubeUrl: "https://www.youtube.com/results?search_query=organic+composting+and+soil+health+farming"
+                badge: "Agribusiness • Young Farmers",
+                title: "Turning a Small Kenyan Farm Into a Profitable Agribusiness",
+                description: "Real-world agribusiness insights and marketing approaches shared by young Kenyan farmers.",
+                youtubeUrl: "https://www.youtube.com/watch?v=7KzBZYSnlRg"
             }
         ];
 
@@ -1627,7 +1991,7 @@
         };
 
         let products = JSON.parse(localStorage.getItem('hentect_agro_products')) || DEFAULT_PRODUCTS;
-        products = products.map(p => ({ ...p, comments: Array.isArray(p.comments) ? p.comments : [] }));
+        products = products.map(p => ({ ...p, imageUrl: "", comments: Array.isArray(p.comments) ? p.comments : [] }));
 
         let cart = JSON.parse(localStorage.getItem('hentect_agro_cart')) || [];
         let currentCategory = 'ALL';
@@ -1848,116 +2212,44 @@
 
         function renderProducts() {
             const grid = document.getElementById('productGrid');
-            const searchQuery = (document.getElementById('searchInput').value || '').toLowerCase();
-            const buyerCoords = findCoordsForText(buyerLocation);
+            if (!grid) return;
+            grid.style.display = 'none';
+            grid.innerHTML = '';
+        }
 
-            let approvedProducts = products.filter(p => {
-                if (p.status !== 'APPROVED') return false;
-                if (currentCategory !== 'ALL' && p.category !== currentCategory) return false;
-                if (searchQuery) {
-                    const haystack = `${p.title} ${p.subCategory} ${p.location} ${p.farmerName} ${p.farmerPhone}`.toLowerCase();
-                    if (!haystack.includes(searchQuery)) return false;
-                }
-                return true;
-            });
+        // ==========================================
+        // 5B. TIKTOK FARMERS SHOWCASE RENDERING
+        // ==========================================
+        function renderTikTokFarmers() {
+            const grid = document.getElementById('tiktokFarmersGrid');
+            const badge = document.getElementById('tiktokCountBadge');
+            if (!grid) return;
 
-            // Compute proximity score if buyer has specified a location
-            approvedProducts = approvedProducts.map(p => {
-                let distanceKm = null;
-                let exactMatch = false;
+            if (badge) badge.textContent = TIKTOK_FARMERS.length;
 
-                if (buyerLocation) {
-                    const locLower = (p.location || '').toLowerCase();
-                    const buyerLower = buyerLocation.toLowerCase();
-                    if (locLower.includes(buyerLower) || buyerLower.includes(locLower)) {
-                        exactMatch = true;
-                        distanceKm = 0;
-                    } else {
-                        const prodCoords = findCoordsForText(p.location);
-                        if (buyerCoords && prodCoords) {
-                            distanceKm = calcDistanceKm(buyerCoords, prodCoords);
-                        }
-                    }
-                }
-
-                return { ...p, distanceKm, exactMatch };
-            });
-
-            if (buyerLocation) {
-                approvedProducts.sort((a, b) => {
-                    if (a.exactMatch && !b.exactMatch) return -1;
-                    if (!a.exactMatch && b.exactMatch) return 1;
-                    if (a.distanceKm !== null && b.distanceKm !== null) return a.distanceKm - b.distanceKm;
-                    if (a.distanceKm !== null) return -1;
-                    if (b.distanceKm !== null) return 1;
-                    return 0;
-                });
-            }
-
-            if (approvedProducts.length === 0) {
-                grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; background:white; border-radius:10px;">
-                    <h3>No approved produce matching your search yet.</h3>
-                    <p style="color:var(--muted); margin-top:6px;">Click "+ Sell Produce" to post a listing!</p>
-                </div>`;
+            if (TIKTOK_FARMERS.length === 0) {
+                grid.innerHTML = '<p style="color:var(--muted); font-size:0.9rem;">No TikTok farmer links added yet.</p>';
                 return;
             }
 
-            grid.innerHTML = approvedProducts.map(p => {
-                let proximityHtml = '';
-                if (buyerLocation) {
-                    if (p.exactMatch) {
-                        proximityHtml = `<span class="proximity-tag exact-match">📍 In Your Area (${buyerLocation})</span>`;
-                    } else if (p.distanceKm !== null) {
-                        proximityHtml = `<span class="proximity-tag">🚗 ~${p.distanceKm} km from ${buyerLocation}</span>`;
-                    }
-                }
+            const fallbackThumb = 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80';
 
-                const commentsHtml = (p.comments || []).map(c => `
-                    <div class="comment-item">
-                        <div class="comment-author">💬 ${c.buyerName}:</div>
-                        <div class="comment-text">${c.text}</div>
-                        ${c.farmerReply ? `<div class="farmer-reply-box"><strong>👨‍🌾 ${p.farmerName} replied:</strong> ${c.farmerReply}</div>` : ''}
-                        <form class="reply-form" onsubmit="submitFarmerReply(event, ${p.id}, ${c.id})">
-                            <input type="text" id="replyInput-${p.id}-${c.id}" placeholder="Farmer reply..." required>
-                            <button type="submit">Reply</button>
-                        </form>
-                    </div>
-                `).join('');
-
+            grid.innerHTML = TIKTOK_FARMERS.map((farmer, idx) => {
+                const waText = encodeURIComponent(`Hello! I saw "${farmer.name}" (${farmer.type}) on Hentect Agro Market.`);
                 return `
-                    <div class="product-card">
-                        <img src="${p.imageUrl || 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80'}" 
-                             alt="${p.title}" class="product-img"
-                             onerror="this.src='https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80'">
-                        <div class="product-body">
-                            ${proximityHtml}
-                            <span class="badge ${p.category}">${p.category} • ${p.subCategory}</span>
-                            <h3 class="product-title">${p.title}</h3>
-                            <div class="product-meta">
-                                📍 <strong>${p.location}</strong><br>
-                                👨‍🌾 ${p.farmerName} • Stock: <strong>${p.quantityAvailable}</strong> (${p.unit})
-                            </div>
-                            <div class="farmer-phone-box">
-                                <span>📞 Farmer Phone:</span>
-                                <a href="tel:${p.farmerPhone}">${p.farmerPhone}</a>
-                            </div>
-                            <div class="card-actions">
-                                <button type="button" class="btn-primary" onclick="addToCart(${p.id})">🛒 Add to Cart</button>
-                                <button type="button" class="btn-wa-direct" onclick="contactFarmerWhatsApp('${p.farmerPhone}', '${p.title.replace(/'/g, "\\'")}')">💬 Chat</button>
-                            </div>
-
-                            <div class="comments-section">
-                                <div class="comments-header">💭 Live Comments (${(p.comments || []).length})</div>
-                                <div class="comment-list">
-                                    ${commentsHtml || '<div style="font-size:0.76rem; color:var(--muted);">No comments yet. Ask the farmer a question below.</div>'}
-                                </div>
-                                <form class="comment-form" onsubmit="addComment(event, ${p.id})">
-                                    <div class="comment-form-row">
-                                        <input type="text" id="commenterName-${p.id}" placeholder="Your name">
-                                        <input type="text" id="commentText-${p.id}" placeholder="Write a comment..." required>
-                                    </div>
-                                    <button type="submit">Post Comment</button>
-                                </form>
+                    <div class="tiktok-card">
+                        <img src="${farmer.thumb || fallbackThumb}" alt="${farmer.name || 'TikTok Farmer'}" class="tiktok-thumb"
+                             onerror="this.src='${fallbackThumb}'">
+                        <div class="tiktok-body">
+                            <span class="tiktok-num">TikTok #${idx + 1}</span>
+                            <h3 class="tiktok-name">${farmer.name || 'TikTok Farmer'}</h3>
+                            <p class="tiktok-type">${farmer.type || ''}</p>
+                            <a href="${farmer.tiktokUrl}" target="_blank" rel="noopener noreferrer" class="tiktok-link-btn">
+                                ▶ View on TikTok
+                            </a>
+                            <div class="tiktok-contact-row">
+                                <a href="tel:${CONTACT_PHONE}" class="tiktok-call-link">📞 ${CONTACT_PHONE}</a>
+                                <a href="https://wa.me/${CONTACT_WA_PHONE}?text=${waText}" target="_blank" rel="noopener noreferrer" class="tiktok-wa-link">💬 ${CONTACT_PHONE}</a>
                             </div>
                         </div>
                     </div>
@@ -1981,8 +2273,6 @@
 
             grid.innerHTML = filtered.map(guide => `
                 <div class="learn-card">
-                    <img src="${guide.thumbnail}" alt="${guide.title}" class="learn-thumb"
-                         onerror="this.src='https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80'">
                     <div class="learn-body">
                         <span class="learn-topic">${guide.badge}</span>
                         <h3 class="learn-title">${guide.title}</h3>
@@ -2016,7 +2306,7 @@
                     unit: document.getElementById('unit').value.trim(),
                     quantityAvailable: Number(document.getElementById('quantityAvailable').value),
                     location: document.getElementById('location').value.trim(),
-                    imageUrl: finalImageUrl || 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80',
+                    imageUrl: "",
                     status: 'PENDING',
                     comments: []
                 };
@@ -2176,6 +2466,7 @@
         // Initialize app on load
         runWelcomeAnimation();
         applyBuyerLocation(buyerLocation);
+        renderTikTokFarmers();
         renderLearningHub();
         updateCartUI();
     </script>
